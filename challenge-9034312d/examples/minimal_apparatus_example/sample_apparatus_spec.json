@@ -1,0 +1,264 @@
+{
+  "schema_version": "1.0.0",
+  "case_id": "EXAMPLE-APPARATUS-001",
+  "diagram_type": "apparatus_and_technical_route",
+  "title": "Illustrative Fixed-Bed Catalytic Reactor Apparatus & Multi-Stream Flow (Example Only)",
+  "subtitle": "Numbered 5-step operation with material, thermal energy, PID control signal, gas recycle, and exhaust vent streams",
+  "panel_label": "a",
+  "journal_preset": "nature_double",
+  "layout": {
+    "mode": "stage",
+    "stage_flow": "LR",
+    "h_gap": 84,
+    "v_gap": 46,
+    "stage_gap": 48
+  },
+  "sources": [
+    {"id": "S1", "file": "sample_apparatus_source.md", "notes": "Synthetic illustrative apparatus protocol"}
+  ],
+  "stages": [
+    {
+      "id": "st_feed",
+      "label": "Stage 1: Feed & Preheating",
+      "role": "feed",
+      "direction": "TB",
+      "source_ref": {"file": "sample_apparatus_source.md", "location": "Step 1", "evidence": "Gas Cylinder Bank -> 2x MFC -> Preheater"}
+    },
+    {
+      "id": "st_rxn",
+      "label": "Stage 2: Catalytic Reaction & PID",
+      "role": "reaction",
+      "direction": "TB",
+      "source_ref": {"file": "sample_apparatus_source.md", "location": "Step 2", "evidence": "Fixed-Bed Quartz Reactor + Tube Furnace + PID Controller"}
+    },
+    {
+      "id": "st_sep",
+      "label": "Stage 3: Separation & Analysis",
+      "role": "separation",
+      "direction": "TB",
+      "source_ref": {"file": "sample_apparatus_source.md", "location": "Steps 3-5", "evidence": "Cold Trap + Online GC-MS + Exhaust Scrubber"}
+    }
+  ],
+  "nodes": [
+    {
+      "id": "cyl_bank",
+      "label": "Gas Cylinder Bank",
+      "sublabel": "CO2 / H2 (1:3)",
+      "component_type": "tank",
+      "stage": "st_feed",
+      "step_number": "1a",
+      "rank": 0,
+      "source_ref": {"file": "sample_apparatus_source.md", "location": "Step 1", "evidence": "Reactant gases (CO2/H2, 1:3) from Gas Cylinder Bank"}
+    },
+    {
+      "id": "mfc",
+      "label": "Mass Flow Controller",
+      "sublabel": "40 sccm total",
+      "component_type": "valve",
+      "stage": "st_feed",
+      "step_number": "1b",
+      "qty": 2,
+      "rank": 1,
+      "source_ref": {"file": "sample_apparatus_source.md", "location": "Step 1", "evidence": "2x Mass Flow Controllers (MFC, 40 sccm total)"}
+    },
+    {
+      "id": "preheater",
+      "label": "Preheater",
+      "sublabel": "180 °C",
+      "component_type": "heater",
+      "stage": "st_feed",
+      "step_number": "1c",
+      "rank": 2,
+      "source_ref": {"file": "sample_apparatus_source.md", "location": "Step 1", "evidence": "Preheater (180 °C)"}
+    },
+    {
+      "id": "pid_ctrl",
+      "label": "PID Controller",
+      "sublabel": "Thermal setpoint",
+      "component_type": "controller",
+      "stage": "st_rxn",
+      "rank": 0,
+      "source_ref": {"file": "sample_apparatus_source.md", "location": "Step 2", "evidence": "PID Controller regulating furnace power"}
+    },
+    {
+      "id": "furnace",
+      "label": "Tube Furnace",
+      "sublabel": "350 °C heating",
+      "component_type": "heater",
+      "stage": "st_rxn",
+      "rank": 1,
+      "source_ref": {"file": "sample_apparatus_source.md", "location": "Step 2", "evidence": "Tube Furnace (350 °C)"}
+    },
+    {
+      "id": "reactor",
+      "label": "Fixed-Bed Reactor",
+      "sublabel": "350 °C, 2.0 MPa",
+      "component_type": "reactor",
+      "stage": "st_rxn",
+      "step_number": "2",
+      "rank": 2,
+      "missing_params": ["catalyst_packing_density"],
+      "source_ref": {"file": "sample_apparatus_source.md", "location": "Step 2", "evidence": "Fixed-Bed Quartz Reactor (350 °C, 2.0 MPa)"}
+    },
+    {
+      "id": "condenser",
+      "label": "Cold Trap / Condenser",
+      "sublabel": "5 °C separator",
+      "component_type": "condenser",
+      "stage": "st_sep",
+      "step_number": "3",
+      "rank": 0,
+      "source_ref": {"file": "sample_apparatus_source.md", "location": "Step 3", "evidence": "Cold Trap / Condenser (5 °C)"}
+    },
+    {
+      "id": "scrubber",
+      "label": "Exhaust Scrubber",
+      "sublabel": "Purge vent",
+      "component_type": "waste_sink",
+      "stage": "st_sep",
+      "step_number": "4",
+      "rank": 1,
+      "source_ref": {"file": "sample_apparatus_source.md", "location": "Step 4", "evidence": "Purge Exhaust vented to Exhaust Scrubber"}
+    },
+    {
+      "id": "gcms",
+      "label": "Online GC-MS",
+      "sublabel": "Conversion readout",
+      "component_type": "analyzer",
+      "stage": "st_sep",
+      "step_number": "5",
+      "rank": 2,
+      "source_ref": {"file": "sample_apparatus_source.md", "location": "Step 5", "evidence": "Online GC-MS Analyzer for conversion quantification"}
+    }
+  ],
+  "edges": [
+    {
+      "id": "f1",
+      "source": "cyl_bank",
+      "target": "mfc",
+      "flow_type": "gas",
+      "label": "CO2/H2 feed",
+      "source_ref": {"file": "sample_apparatus_source.md", "location": "Step 1", "evidence": "CO2/H2 -> MFC"}
+    },
+    {
+      "id": "f2",
+      "source": "mfc",
+      "target": "preheater",
+      "flow_type": "gas",
+      "label": "40 sccm",
+      "source_ref": {"file": "sample_apparatus_source.md", "location": "Step 1", "evidence": "MFC (40 sccm) -> Preheater"}
+    },
+    {
+      "id": "f3",
+      "source": "preheater",
+      "target": "reactor",
+      "flow_type": "material",
+      "source_port": "outlet",
+      "target_port": "inlet",
+      "label": "180 °C feed",
+      "source_ref": {"file": "sample_apparatus_source.md", "location": "Step 2", "evidence": "Preheated feed enters Fixed-Bed Quartz Reactor"}
+    },
+    {
+      "id": "f4",
+      "source": "pid_ctrl",
+      "target": "furnace",
+      "flow_type": "control",
+      "label": "power control",
+      "source_ref": {"file": "sample_apparatus_source.md", "location": "Step 2", "evidence": "PID Controller regulating furnace power"}
+    },
+    {
+      "id": "f5",
+      "source": "furnace",
+      "target": "reactor",
+      "flow_type": "heat",
+      "label": "350 °C heat",
+      "source_ref": {"file": "sample_apparatus_source.md", "location": "Step 2", "evidence": "heated by Tube Furnace (350 °C)"}
+    },
+    {
+      "id": "f6",
+      "source": "reactor",
+      "target": "pid_ctrl",
+      "flow_type": "signal",
+      "source_port": "left",
+      "target_port": "left",
+      "label": "T-sensor feedback",
+      "curve_offset": -52,
+      "source_ref": {"file": "sample_apparatus_source.md", "location": "Step 2", "evidence": "thermocouple feedback connects to PID Controller"}
+    },
+    {
+      "id": "f7",
+      "source": "reactor",
+      "target": "condenser",
+      "flow_type": "material",
+      "source_port": "outlet",
+      "target_port": "inlet",
+      "label": "effluent",
+      "source_ref": {"file": "sample_apparatus_source.md", "location": "Step 3", "evidence": "Reactor effluent flows into Cold Trap / Condenser"}
+    },
+    {
+      "id": "f8",
+      "source": "condenser",
+      "target": "scrubber",
+      "flow_type": "waste",
+      "label": "purge vent",
+      "source_ref": {"file": "sample_apparatus_source.md", "location": "Step 4", "evidence": "Purge Exhaust vented to Exhaust Scrubber"}
+    },
+    {
+      "id": "f9",
+      "source": "condenser",
+      "target": "gcms",
+      "flow_type": "product",
+      "source_port": "right",
+      "target_port": "right",
+      "label": "product sample",
+      "curve_offset": 46,
+      "source_ref": {"file": "sample_apparatus_source.md", "location": "Step 5", "evidence": "Product stream sampled by Online GC-MS"}
+    },
+    {
+      "id": "f10",
+      "source": "condenser",
+      "target": "preheater",
+      "flow_type": "recycle",
+      "source_port": "top",
+      "target_port": "left",
+      "label": "unreacted gas recycle",
+      "curve_offset": 120,
+      "source_ref": {"file": "sample_apparatus_source.md", "location": "Step 4", "evidence": "Recycle Stream returning to Preheater inlet"}
+    }
+  ],
+  "insets": [
+    {
+      "id": "reactor_zoom",
+      "target_node": "reactor",
+      "title": "Zoom Detail: Fixed-Bed Quartz Reactor (Step 2)",
+      "details": [
+        "Operating condition: 350 °C, 2.0 MPa heated by Tube Furnace",
+        "Internal thermocouple feedback regulates PID Controller",
+        "Catalyst bed packing density: unstated in source (logged in uncertainties)"
+      ],
+      "source_ref": {"file": "sample_apparatus_source.md", "location": "Step 2 & Note", "evidence": "Fixed-Bed Quartz Reactor (350 °C, 2.0 MPa); thermocouple feedback; packing density unstated"}
+    }
+  ],
+  "legend": [
+    {"kind": "edge", "label": "Material / Gas Feed", "flow_type": "material"},
+    {"kind": "edge", "label": "Product Stream", "flow_type": "product"},
+    {"kind": "edge", "label": "Thermal / Energy Input", "flow_type": "heat"},
+    {"kind": "edge", "label": "Control / Sensor Signal", "flow_type": "signal"},
+    {"kind": "edge", "label": "Gas Recycle Loop", "flow_type": "recycle"},
+    {"kind": "edge", "label": "Purge / Waste Exhaust", "flow_type": "waste"}
+  ],
+  "annotations": [
+    {
+      "id": "ann_1",
+      "text": "Illustrative Example Only: Step badges (1a-5) match sample_apparatus_source.md; catalyst bed packing density unstated in source.",
+      "source_ref": {"file": "sample_apparatus_source.md", "location": "Note", "evidence": "packing density not specified"}
+    }
+  ],
+  "uncertainties": [
+    {
+      "element_id": "reactor",
+      "severity": "warning",
+      "reason": "Catalyst bed packing density was not stated in sample_apparatus_source.md; omitted rather than fabricated."
+    }
+  ]
+}

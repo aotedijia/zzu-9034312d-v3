@@ -1,0 +1,16 @@
+{
+  "chart_type": "line",
+  "title": "Illustrative CO2 Conversion vs. Reactor Temperature (Example Data)",
+  "panel_label": "b",
+  "x_col": "temp_c",
+  "x_label": "Reactor Temperature",
+  "x_unit": "°C",
+  "y_col": "conversion_pct",
+  "y_label": "CO2 Conversion",
+  "y_unit": "%",
+  "group_col": "catalyst",
+  "legend_title": "Catalyst (n = 3)",
+  "width_mm": 183,
+  "height_mm": 105,
+  "replicate_mode": "mean_sd"
+}

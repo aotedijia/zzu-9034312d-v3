@@ -1,0 +1,26 @@
+{
+  "description": "Illustrative source-preserving apparatus SVG patch operations",
+  "operations": [
+    {
+      "op": "update_text",
+      "target_id": "node-reactor-sublabel",
+      "new_text": "350 °C, 2.0 MPa (quartz)",
+      "reason": "Clarify reactor material while preserving vessel geometry & layers",
+      "source_ref": {"file": "sample_apparatus_source.md", "location": "Step 2", "evidence": "Fixed-Bed Quartz Reactor"}
+    },
+    {
+      "op": "update_step_number",
+      "target_id": "node-gcms",
+      "new_step": "5a",
+      "reason": "Update numbered step badge in place",
+      "source_ref": {"file": "sample_apparatus_source.md", "location": "Step 5", "evidence": "Online GC-MS"}
+    },
+    {
+      "op": "update_flow_type",
+      "target_id": "edge-f8",
+      "new_flow_type": "waste",
+      "reason": "Verify exhaust stream color & dashing preserved",
+      "source_ref": {"file": "sample_apparatus_source.md", "location": "Step 4", "evidence": "Purge Exhaust"}
+    }
+  ]
+}

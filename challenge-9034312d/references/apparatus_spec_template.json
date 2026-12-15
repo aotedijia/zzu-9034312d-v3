@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0.0",
+  "case_id": "<COPY_EXACT_CASE_ID_FROM_CASE_JSON>",
+  "diagram_type": "apparatus_and_technical_route",
+  "title": "<Concise experimental apparatus or technical roadmap title>",
+  "subtitle": "<Operating conditions / scope from primary source>",
+  "panel_label": "a",
+  "journal_preset": "nature_double",
+  "layout": {
+    "mode": "stage",
+    "stage_flow": "LR",
+    "direction": "TB",
+    "h_gap": 88,
+    "v_gap": 48,
+    "stage_gap": 42
+  },
+  "sources": [
+    {"id": "S1", "file": "/input/<primary_source>", "notes": "<Apparatus list / Methods section>"}
+  ],
+  "stages": [
+    {
+      "id": "st_1",
+      "label": "Stage 1: Feed & Pretreatment",
+      "role": "feed",
+      "direction": "TB",
+      "source_ref": {"file": "<src>", "location": "<section>", "evidence": "<quote>"}
+    }
+  ],
+  "nodes": [
+    {
+      "id": "u1",
+      "label": "<Component or Step Name>",
+      "sublabel": "<Exact parameters/units from source>",
+      "component_type": "tank",
+      "stage": "st_1",
+      "step_number": "1",
+      "qty": 1,
+      "rank": 0,
+      "source_ref": {"file": "<src>", "location": "<section>", "evidence": "<quote>"}
+    }
+  ],
+  "edges": [
+    {
+      "id": "f1",
+      "source": "u1",
+      "target": "u2",
+      "flow_type": "material",
+      "source_port": "outlet",
+      "target_port": "inlet",
+      "label": "<Stream species / flow rate from source>",
+      "source_ref": {"file": "<src>", "location": "<section>", "evidence": "<quote>"}
+    }
+  ],
+  "insets": [],
+  "legend": [
+    {"kind": "edge", "label": "Material / Sample Flow", "flow_type": "material"},
+    {"kind": "edge", "label": "Energy / Heat Input", "flow_type": "energy"},
+    {"kind": "edge", "label": "Signal / Control Loop", "flow_type": "signal"},
+    {"kind": "edge", "label": "Recycle / Return Stream", "flow_type": "recycle"},
+    {"kind": "edge", "label": "Waste / Exhaust Vent", "flow_type": "waste"}
+  ],
+  "annotations": [],
+  "uncertainties": []
+}

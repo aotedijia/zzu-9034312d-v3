@@ -1,0 +1,71 @@
+{
+  "_example_notice": "ILLUSTRATIVE SYNTHETIC EXAMPLE OUTPUT — NOT A FORMAL BENCHMARK RESULT. Matches exact schema emitted by scripts/build_result_json.py.",
+  "schema_version": "1.0.0",
+  "case_id": "SYNTHETIC_DEMO_APPARATUS",
+  "status": "completed",
+  "generated_at_utc": "2026-01-01T00:00:00+00:00",
+  "summary": "[Synthetic Example] Generated 7-layer editable apparatus SVG, pure-vector sensor chart, and 13-point publication + grayscale print audit PASS.",
+  "editable_source": {
+    "files": [
+      {
+        "path": "/app/output/reactor_setup.svg",
+        "filename": "reactor_setup.svg",
+        "exists": true,
+        "size_bytes": 24810,
+        "sha256": "<computed_at_runtime_sha256>"
+      }
+    ],
+    "primary_svg": "/app/output/reactor_setup.svg"
+  },
+  "exports": {
+    "files": [
+      {
+        "path": "/app/output/reactor_setup.pdf",
+        "filename": "reactor_setup.pdf",
+        "exists": true,
+        "size_bytes": 38400,
+        "sha256": "<computed_at_runtime_sha256>"
+      },
+      {
+        "path": "/app/output/reactor_setup.png",
+        "filename": "reactor_setup.png",
+        "exists": true,
+        "size_bytes": 182900,
+        "sha256": "<computed_at_runtime_sha256>"
+      }
+    ],
+    "pdf": "/app/output/reactor_setup.pdf",
+    "png": "/app/output/reactor_setup.png",
+    "audit_status": "PASS",
+    "audit_path": "/app/output/export_audit.json"
+  },
+  "provenance_and_changes": {
+    "provenance_map_path": "/app/output/provenance_map.json",
+    "element_count": 18,
+    "sources": [
+      {
+        "id": "S1",
+        "file": "sample_apparatus_source.md",
+        "notes": "Illustrative synthetic fixed-bed reactor setup"
+      }
+    ],
+    "change_log_path": null,
+    "change_summary": null,
+    "data_mapping_path": "/app/output/data_mapping.json",
+    "data_legend_verified": true
+  },
+  "uncertainties": [
+    "All values in this file are synthetic illustrative examples."
+  ],
+  "output_contract_check": {
+    "expected_keys": [
+      "case_id",
+      "status",
+      "editable_source",
+      "exports",
+      "provenance_and_changes",
+      "uncertainties"
+    ],
+    "missing_keys": []
+  }
+}
